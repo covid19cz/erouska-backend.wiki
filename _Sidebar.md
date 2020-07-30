@@ -1,1 +1,0 @@
-* [Home](#erouska-backend-documentation)
