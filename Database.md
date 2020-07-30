@@ -14,6 +14,22 @@ Attributes:
 * `lastNotificationStatus` (string)
 * `lastNotificationUpdatedAt` (timestamp)
 
+## `verificationCodes`
+
+Key: `eHRID`
+
+Attributes:
+* `verificationCode` (string; VC)
+* `issued` (timestamp)
+
+## `authenticationTokens`
+
+Key: `eHRID`
+
+Attributes:
+* `token` (string; authentication token for upload)
+* `issued` (timestamp)
+
 ## `notificationCounter`
 
 Key: `eHRID`
