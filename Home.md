@@ -12,7 +12,6 @@ As expected, besides shared/common part of the backend (provided in repos linked
 ## Content
 * [Terminology](#terminology)
 * [Database specification](database)
-* [Storage specification](storage)
 * [Custom endpoints](custom-endpoints)
 
 ## Terminology
