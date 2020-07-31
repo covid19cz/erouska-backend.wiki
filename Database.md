@@ -16,26 +16,17 @@ Attributes:
 
 ## `verificationCodes`
 
-Key: `eHRID`
+Key: `verificationCode` (string; VC)
 
 Attributes:
-* `verificationCode` (string; VC)
-* `issued` (timestamp)
-
-## `authenticationTokens`
-
-Key: `eHRID`
-
-Attributes:
-* `token` (string; authentication token for upload)
+* `vsmetadata` (object; VS-metadata (diagnostic info): per https://developers.google.com/android/exposure-notifications/verification-system
 * `issued` (timestamp)
 
 ## `notificationCounter`
 
-Key: `eHRID`
+Key: `date` (DATE)
 
 Attributes:
-* `date` (timestamp)
 * `notificationCount` (Int)
 
 ## `dailyNotificationAttemptEhrid`
