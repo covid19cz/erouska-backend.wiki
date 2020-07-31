@@ -38,7 +38,7 @@ Output:
 
 ## `registerNotification`
 
-In the [`registrations` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#registrations), changes the value of `lastNotificationStatus` attribute to `sent` and the value of `lastNotificationUpdatedAt` attribute to CURRENT_TIMESTAMP.
+In the [`registrations` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#registrations), changes the value of `lastNotificationStatus` attribute to `sent` and the value of `lastNotificationUpdatedAt` attribute to `CURRENT_TIMESTAMP`.
 
 Input:
 * `eHRID` (string; eHRID)
