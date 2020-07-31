@@ -28,10 +28,9 @@ Output:
 
 ## `provideVerificationCode`
 
-Generates a new verification code ([VC](https://github.com/covid19cz/erouska-backend/wiki#terminology)). Stores the VC, stores any provided diagnostic information, and sends the VC back. Saved to [`verificationcodes` collection](https://github.com/covid19cz/erouska-backend/wiki/Database/#verificationcodes).
+Generates a new verification code ([VC](https://github.com/covid19cz/erouska-backend/wiki#terminology)). Stores the VC, stores any provided diagnostic information as VS-metadata, and sends the VC back. Saved to [`verificationcodes` collection](https://github.com/covid19cz/erouska-backend/wiki/Database/#verificationcodes).
 
 Input:
-* `ehrid` (string; eHRID)
 * `vsmetadata` (object; VS-metadata (diagnostic info): per https://developers.google.com/android/exposure-notifications/verification-system 
 
 Output:
