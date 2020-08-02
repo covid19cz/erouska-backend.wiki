@@ -12,7 +12,7 @@ As expected, besides shared/common part of the backend (provided in repos linked
 ## Content
 * [Terminology](#terminology)
 * [Database specification](database)
-* [Custom endpoints](custom-endpoints)
+* [Firebase functions](Firebase-Functions)
 
 ## Terminology
 
