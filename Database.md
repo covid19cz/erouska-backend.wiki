@@ -29,7 +29,7 @@ Key: `date` (DATE)
 Attributes:
 * `notificationCount` (Int)
 
-## `dailyNotificationAttemptEhrid`
+## `dailyNotificationAttemptsEhrid`
 
 Key: `eHRID`
 
@@ -37,7 +37,7 @@ Attributes:
 * `date` (DATE)
 * `attemptCount` (Int)
 
-## `dailyNotificationAttemptIP`
+## `dailyNotificationAttemptsIP`
 
 Key: `IP` (string)
 
