@@ -1,4 +1,4 @@
-# Firebase Functions
+# Custom Endpoints
 
 All endpoints have JSON API.
 
@@ -43,6 +43,8 @@ In the [`registrations` collection](https://github.com/covid19cz/erouska-backend
 Input:
 * `eHRID` (string; eHRID)
 * `IP` (string; IP)
+
+# Other Functions
 
 ## `increaseEhridAttemptCount`
 
