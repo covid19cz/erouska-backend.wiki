@@ -75,7 +75,7 @@ Output:
 
 ## `increaseNotificationCounter`
 
-Checks the result of [`checkAttemptThresholds`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#checkAttemptThresholds). If `thresholdsOK` = `TRUE`, increases by 1 the `notificationCount` attribute in the [`notificationCounter` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#notificationCounter) for `date` = `TODAY`. If no entry where `date` = `TODAY` exists, creates new entry where `date` = `TODAY`, `notificationCount` = 1.
+Checks the result of [`checkAttemptThresholds`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#checkAttemptThresholds). If `thresholdsOK` = `TRUE`, increases by 1 the `notificationCount` attribute in the [`notificationCounters` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#notificationCounters) for `date` = `TODAY`. If no entry where `date` = `TODAY` exists, creates new entry where `date` = `TODAY`, `notificationCount` = 1.
 
 Input:
 * `thresholdsOK` (boolean)
