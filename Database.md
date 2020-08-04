@@ -22,7 +22,7 @@ Attributes:
 * `vsmetadata` (object; VS-metadata (diagnostic info): per https://developers.google.com/android/exposure-notifications/verification-system
 * `issued` (timestamp)
 
-## `notificationCounter`
+## `notificationCounters`
 
 Key: `date` (DATE)
 
