@@ -48,27 +48,27 @@ Input:
 
 ## `increaseEhridAttemptsCount`
 
-Following each [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#registerNotification), increases by 1 the `attemptCount` attribute in the [`dailyNotificationAttemptsEhrid` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptsEhrid) for `date` = `TODAY` and `eHRID` = eHRID which requested the `registerNotification` function (`requestingEhrid`). If no entry where `date` = `TODAY` and `eHRID` = `requestingEhrid` exists, creates new entry where `date` = `TODAY`, `attemptCount` = 1, `eHrid` = `requestingEhrid`.
+Following each [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#registerNotification), increases by 1 the `attemptCount` attribute in the [`dailyNotificationAttemptsEhrid` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptsEhrid) for `date` = `TODAY` and `eHRID` = eHRID which requested the `registerNotification` function (`requestingEhrid`). If no entry where `eHRID` = `ehrid` and `date` = `TODAY` exists, creates one.
 
 Input:
-* `requesting eHRID` (string; eHRID)
+* `ehrid` (string; eHRID)
 
 ## `increaseIPAttemptsCount`
 
-Following each [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#registerNotification), increases by 1 the `attemptCount` attribute in the [`dailyNotificationAttemptsIP` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptsIP) for `date` = `TODAY` and `IP` = IP which requested the `registerNotification` function (`requestingIP`). If no entry where `date` = `TODAY` and `IP` = `requestingIP` exists, creates new entry where `date` = `TODAY`, `attemptCount` = 1, `IP` = `requestingIP`.
+Following each [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#registerNotification), increases by 1 the `attemptCount` attribute in the [`dailyNotificationAttemptsIP` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptsIP) for `date` = `TODAY` and `IP` = IP which requested the `registerNotification` function (`requestingIP`). If no entry where `ip` = `ip` and `date` = `TODAY` exists, creates one.
 
 Input:
-* `requesting IP` (string; IP)
+* `ip` (string; IP)
 
-## `checkAttemptThresholds`
+## `checkAttemptsThresholds`
 
 Following each [`increaseEhridAttemptCount`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#increaseEhridAttemptCount) and [`increaseIPAttemptCount`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#increaseIPAttemptsCount), checks whether both the conditions below apply:
-* `attemptCount` = 1 in the [`dailyNotificationAttemptEhrid` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptEhrid) for `date` = `TODAY` and `eHRID` = `requestingEhrid`
-* `attemptCount` < 100 in the [`dailyNotificationAttemptIP` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptIP) for `date` = `TODAY` and `IP` = `requestingIP`
+* attempts count = 1 in the [`dailyNotificationAttemptEhrid` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptEhrid) for `eHRID` = `ehrid` and `date` = `TODAY`
+* attempts count< 100 in the [`dailyNotificationAttemptIP` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptIP) for `IP` = `ip` and `date` = `TODAY`
 
 Input:
-* `requesting eHRID` (string; eHRID)
-* `requesting IP` (string; IP)
+* `ehrid` (string; eHRID)
+* `ip` (string; IP)
 
 Output:
 * `thresholdsOK` (boolean)
