@@ -1,6 +1,7 @@
 # Custom Endpoints
 
-All endpoints have JSON API.
+All endpoints have JSON API.  
+As is requested/done implicitly by the Firebase SDK, body of the request is expected to be wrapped in `data` field, e.g. `{"data": { "ehrid": "..."}}`. There exists a way how to send _unwrapped_ request (mainly for testing purposes): just add `X-Erouska-Wrapped: false` header to the request.
 
 ## `registerEhrid`
 
