@@ -15,6 +15,7 @@ Input:
 * `manufacturer` (string; phone manufacturer, e.g. Samsung)
 * `model` (string; phone model, e.g. Galaxy S7)
 * `locale` (string; phone language, e.g. cs_CZ)
+* `pushRegistrationToken` (string; push token from Firebase Cloud Messaging)
 
 Output:
 * `ehrid` (string; created eHRID)
