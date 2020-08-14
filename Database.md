@@ -13,6 +13,7 @@ Attributes:
 * `createdAt` (timestamp of creation)
 * `lastNotificationStatus` (string)
 * `lastNotificationUpdatedAt` (timestamp)
+* `pushRegistrationToken` (push token from Firebase Cloud Messaging)
 
 ## `verificationCodes`
 
