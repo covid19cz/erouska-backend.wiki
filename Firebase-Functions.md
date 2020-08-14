@@ -3,6 +3,8 @@
 All endpoints have JSON API.  
 As is requested/done implicitly by the Firebase SDK, body of the request is expected to be wrapped in `data` field, e.g. `{"data": { "ehrid": "..."}}`. There exists a way how to send _unwrapped_ request (mainly for testing purposes): just add `X-Erouska-Wrapped: false` header to the request.
 
+# App Functions
+
 ## `registerEhrid`
 
 Creates a new registration, saved to [`registrations` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#registrations).
@@ -17,15 +19,15 @@ Input:
 Output:
 * `ehrid` (string; created eHRID)
 
-## `isEhridActive`
+## `registerNotification`
 
-Checks if eHRID exists.
+In the [`registrations` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#registrations), changes the value of `lastNotificationStatus` attribute to `sent` and the value of `lastNotificationUpdatedAt` attribute to `CURRENT_TIMESTAMP` for a given `eHRID`.
 
 Input:
-* `ehrid` (string; eHRID)
+* `eHRID` (string; eHRID)
+* `IP` (string; IP)
 
-Output:
-* `active` (boolean)
+# Other Functions
 
 ## `provideVerificationCode`
 
@@ -36,16 +38,6 @@ Input:
 
 Output:
 * `verificationCode` (string, [VC](https://github.com/covid19cz/erouska-backend/wiki#terminology))
-
-## `registerNotification`
-
-In the [`registrations` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#registrations), changes the value of `lastNotificationStatus` attribute to `sent` and the value of `lastNotificationUpdatedAt` attribute to `CURRENT_TIMESTAMP` for a given `eHRID`.
-
-Input:
-* `eHRID` (string; eHRID)
-* `IP` (string; IP)
-
-# Other Functions
 
 ## `increaseEhridAttemptsCount`
 
@@ -80,3 +72,13 @@ Checks the result of [`checkAttemptsThresholds`](https://github.com/covid19cz/er
 
 Input:
 * `thresholdsOK` (boolean)
+
+## `isEhridActive`
+
+Checks if eHRID exists.
+
+Input:
+* `ehrid` (string; eHRID)
+
+Output:
+* `active` (boolean)
