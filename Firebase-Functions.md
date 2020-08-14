@@ -27,6 +27,15 @@ Input:
 * `eHRID` (string; eHRID)
 * `IP` (string; IP)
 
+## `changePushToken`
+
+Changes push token for `eHRID`.
+
+Input
+
+* `eHRID` (string; eHRID)
+* `pushRegistrationToken` (string)
+
 # Server Functions
 
 ## `increaseEhridAttemptsCount`
