@@ -26,7 +26,6 @@ In the [`registrations` collection](https://github.com/covid19cz/erouska-backend
 
 Input:
 * `eHRID` (string; eHRID)
-* `IP` (string; IP)
 
 ## `changePushToken`
 
