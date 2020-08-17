@@ -82,6 +82,26 @@ Input:
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
 
+## `calculateCovidDataIncrease`
+
+Following [`downloadCovidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#downloadCovidDataTotal), creates a new entry in the collection [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) where:
+* value of `testsIncrease` = value of `testsTotal` TODAY minus value of `testsTotal` TODAY-1 in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal)
+Similarly
+* value of `confirmedCasesIncrease` = `confirmedCasesTotal` today - `confirmedCasesTotal` yesterday
+* value of `activeCasesIncrease` = `activeCasesTotal` today - `activeCasesTotal` yesterday
+* value of `curedIncrease` = `curedTotal` today - `curedTotal` yesterday
+* value of `deceasedIncrease` = `deceasedTotal` today - `deceasedTotal` yesterday
+* value of `currentlyHospitalizedIncrease` = `currentlyHospitalizedTotal` today - `currentlyHospitalizedTotal` yesterday
+* value of `date` = `TODAY`
+
+Input:
+* `testsTotal` (Int)
+* `confirmedCasesTotal` (Int)
+* `activeCasesTotal` (Int)
+* `curedTotal` (Int)
+* `deceasedTotal` (Int)
+* `currentlyHospitalizedTotal` (Int)
+
 # Other Functions
 
 ## `isEhridActive`
