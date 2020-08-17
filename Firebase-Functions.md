@@ -81,12 +81,12 @@ Input:
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
-* `date (DATE)
+* `date` (DATE)
 
 ## `calculateCovidDataIncrease`
 
 Following each [`downloadCovidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#downloadCovidDataTotal), creates a new entry in the collection [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) where:
-* value of `testsIncrease` = value of `testsTotal` `TODAY` minus value of `testsTotal` `TODAY-1` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal)
+* value of `testsIncrease` = value of `testsTotal` for `TODAY` minus value of `testsTotal` for  `TODAY-1` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal)
 * Similarly
 * `confirmedCasesIncrease` = value of `confirmedCasesTotal` today - `confirmedCasesTotal` yesterday
 * `activeCasesIncrease` = value of `activeCasesTotal` today - `activeCasesTotal` yesterday
