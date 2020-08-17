@@ -63,6 +63,25 @@ Checks the result of [`checkAttemptsThresholds`](https://github.com/covid19cz/er
 Input:
 * `thresholdsOK` (boolean)
 
+## `downloadCovidDataTotal`
+
+Each day at 3 a.m. CET downloads the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json) and creates new entry in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) where:
+* value of `testsTotal` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) = value of `provedene_testy_celkem` in the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json)
+* value of `confirmedCasesTotal` = potvrzene_pripady_celkem
+* value of `activeCasesTotal` = aktivni_pripady
+* value of `curedTotal` = vyleceni
+* value of `deceasedTotal` = umrti
+* value of `currentlyHospitalizedTotal` = aktualne_hospitalizovani
+* value of `date` = `datum`
+
+Input:
+* `testsTotal` (Int)
+* `confirmedCasesTotal` (Int)
+* `activeCasesTotal` (Int)
+* `curedTotal` (Int)
+* `deceasedTotal` (Int)
+* `currentlyHospitalizedTotal` (Int)
+
 # Other Functions
 
 ## `isEhridActive`
