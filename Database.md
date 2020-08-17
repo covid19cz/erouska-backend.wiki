@@ -38,11 +38,3 @@ Attributes:
 * `date` (DATE)
 * `attemptCount` (Int)
 
-## `dailyNotificationAttemptsIP`
-
-Key: `IP` (string)
-
-Attributes:
-* `date` (DATE)
-* `attemptCount` (Int)
-
