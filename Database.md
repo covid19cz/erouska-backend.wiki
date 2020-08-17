@@ -38,3 +38,26 @@ Attributes:
 * `date` (DATE)
 * `attemptCount` (Int)
 
+## `covidDataTotal`
+
+Key: `date` (DATE)
+
+Attributes:
+* `testsTotal` (Int)
+* `confirmedCasesTotal` (Int)
+* `activeCasesTotal` (Int)
+* `curedTotal` (Int)
+* `deceasedTotal` (Int)
+* `currentlyHospitalizedTotal` (Int)
+
+## `covidDataIncrease`
+
+Key: `date` (DATE)
+
+Attributes:
+* `testsIncrease` (Int)
+* `confirmedCasesIncrease` (Int)
+* `activeCasesIncrease` (Int)
+* `curedIncrease` (Int)
+* `deceasedIncrease` (Int)
+* `currentlyHospitalizedIncrease` (Int)
