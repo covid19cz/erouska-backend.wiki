@@ -46,22 +46,13 @@ Following each [`registerNotification`](https://github.com/covid19cz/erouska-bac
 Input:
 * `ehrid` (string; eHRID)
 
-## `increaseIPAttemptsCount`
-
-Following each [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#registerNotification), increases by 1 the `attemptCount` attribute in the [`dailyNotificationAttemptsIP` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptsIP) for `date` = `TODAY` and `IP` = IP which requested the `registerNotification` function (`requestingIP`). If no entry where `ip` = `ip` and `date` = `TODAY` exists, creates one.
-
-Input:
-* `ip` (string; IP)
-
 ## `checkAttemptsThresholds`
 
-Following each [`increaseEhridAttemptCount`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#increaseEhridAttemptCount) and [`increaseIPAttemptCount`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#increaseIPAttemptsCount), checks whether both the conditions below apply:
+Following [`increaseEhridAttemptCount`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#increaseEhridAttemptCount), checks whether the condition below applies:
 * attempts count = 1 in the [`dailyNotificationAttemptEhrid` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptEhrid) for `eHRID` = `ehrid` and `date` = `TODAY`
-* attempts count< 100 in the [`dailyNotificationAttemptIP` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptIP) for `IP` = `ip` and `date` = `TODAY`
 
 Input:
 * `ehrid` (string; eHRID)
-* `ip` (string; IP)
 
 Output:
 * `thresholdsOK` (boolean)
@@ -74,16 +65,6 @@ Input:
 * `thresholdsOK` (boolean)
 
 # Other Functions
-
-## `provideVerificationCode`
-
-Generates a new verification code ([VC](https://github.com/covid19cz/erouska-backend/wiki#terminology)). Stores the VC, stores any provided diagnostic information as VS-metadata, and sends the VC back. Saved to [`verificationcodes` collection](https://github.com/covid19cz/erouska-backend/wiki/Database/#verificationcodes).
-
-Input:
-* `vsMetadata` (object; VS-metadata (diagnostic info): per https://developers.google.com/android/exposure-notifications/verification-system 
-
-Output:
-* `verificationCode` (string, [VC](https://github.com/covid19cz/erouska-backend/wiki#terminology))
 
 ## `isEhridActive`
 
