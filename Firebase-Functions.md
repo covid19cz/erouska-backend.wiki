@@ -67,12 +67,12 @@ Input:
 
 Each day at 3 a.m. CET downloads the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json) and creates new entry in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) where:
 * value of `testsTotal` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) = value of `provedene_testy_celkem` in the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json)
-* `confirmedCasesTotal` = `potvrzene_pripady_celkem`
-* `activeCasesTotal` = `aktivni_pripady`
-* `curedTotal` = `vyleceni`
-* `deceasedTotal` = `umrti`
-* `currentlyHospitalizedTotal` = `aktualne_hospitalizovani`
-* `date` = `datum`
+* `confirmedCasesTotal` = value of `potvrzene_pripady_celkem`
+* `activeCasesTotal` = value of `aktivni_pripady`
+* `curedTotal` = value of `vyleceni`
+* `deceasedTotal` = value of `umrti`
+* `currentlyHospitalizedTotal` = value of `aktualne_hospitalizovani`
+* `date` = value of `datum`
 
 Input:
 * `testsTotal` (Int)
@@ -81,17 +81,18 @@ Input:
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
+* `date (DATE)
 
 ## `calculateCovidDataIncrease`
 
 Following each [`downloadCovidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#downloadCovidDataTotal), creates a new entry in the collection [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) where:
-* value of `testsIncrease` = value of `testsTotal` TODAY minus value of `testsTotal` TODAY-1 in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal)
+* value of `testsIncrease` = value of `testsTotal` `TODAY` minus value of `testsTotal` `TODAY-1` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal)
 * Similarly
-* `confirmedCasesIncrease` = `confirmedCasesTotal` today - `confirmedCasesTotal` yesterday
-* `activeCasesIncrease` = `activeCasesTotal` today - `activeCasesTotal` yesterday
-* `curedIncrease` = `curedTotal` today - `curedTotal` yesterday
-* `deceasedIncrease` = `deceasedTotal` today - `deceasedTotal` yesterday
-* `currentlyHospitalizedIncrease` = `currentlyHospitalizedTotal` today - `currentlyHospitalizedTotal` yesterday
+* `confirmedCasesIncrease` = value of `confirmedCasesTotal` today - `confirmedCasesTotal` yesterday
+* `activeCasesIncrease` = value of `activeCasesTotal` today - `activeCasesTotal` yesterday
+* `curedIncrease` = value of `curedTotal` today - `curedTotal` yesterday
+* `deceasedIncrease` = value of `deceasedTotal` today - `deceasedTotal` yesterday
+* `currentlyHospitalizedIncrease` = value of `currentlyHospitalizedTotal` today - `currentlyHospitalizedTotal` yesterday
 * `date` = `TODAY`
 
 Input:
