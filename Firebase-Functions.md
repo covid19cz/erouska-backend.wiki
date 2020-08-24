@@ -103,6 +103,27 @@ Input:
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
 
+## `getCovidData`
+
+Returns data from collections [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) and [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) for the given input `date` (if date is missing, `TODAY` is used)
+
+Input:
+* `date` (DATE)
+
+Output:
+* `testsTotal` (Int)
+* `testsIncrease` (Int)
+* `confirmedCasesTotal` (Int)
+* `confirmedCasesIncrease` (Int)
+* `activeCasesTotal` (Int)
+* `activeCasesIncrease` (Int)
+* `curedTotal` (Int)
+* `curedIncrease` (Int)
+* `deceasedTotal` (Int)
+* `deceasedIncrease` (Int)
+* `currentlyHospitalizedTotal` (Int)
+* `currentlyHospitalizedIncrease` (Int)
+
 # Other Functions
 
 ## `isEhridActive`
