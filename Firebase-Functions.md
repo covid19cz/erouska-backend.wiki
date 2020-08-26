@@ -59,30 +59,17 @@ Output:
 
 # Server Functions
 
-## `increaseEhridAttemptsCount`
+## `registerNotificationAftermath`
+Following each [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/firebase-functions#registerNotification):
 
-Following each [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#registerNotification), increases by 1 the `attemptCount` attribute in the [`dailyNotificationAttemptsEhrid` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptsEhrid) for `date` = `TODAY` and `eHRID` = eHRID which requested the `registerNotification` function (`requestingEhrid`). If no entry where `eHRID` = `ehrid` and `date` = `TODAY` exists, creates one.
+1. Increases by 1 the `attemptCount` attribute in the [`dailyNotificationAttemptsEhrid` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptsEhrid) for `date` = `TODAY` and `eHRID` = eHRID which requested the `registerNotification` function. If no entry where `eHRID` = `ehrid` and `date` = `TODAY` exists, creates one.
+1. Checks whether attempts count = 1
+1. Checks result of previous step - if true, increases by 1 the `notificationsCount` attribute in the [`notificationCounters` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#notificationCounters) for `date` = `TODAY`. If no entry where `date` = `TODAY` exists, creates new entry where `date` = `TODAY`, `notificationsCount` = 1.
 
-Input:
-* `ehrid` (string; eHRID)
-
-## `checkAttemptsThresholds`
-
-Following [`increaseEhridAttemptCount`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#increaseEhridAttemptCount), checks whether the condition below applies:
-* attempts count = 1 in the [`dailyNotificationAttemptEhrid` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptEhrid) for `eHRID` = `ehrid` and `date` = `TODAY`
+Is triggered by PubSub event, published by [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/firebase-functions#registerNotification).
 
 Input:
 * `ehrid` (string; eHRID)
-
-Output:
-* `thresholdsOK` (boolean)
-
-## `increaseNotificationsCounter`
-
-Checks the result of [`checkAttemptsThresholds`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#checkAttemptsThresholds). If `thresholdsOK` = `TRUE`, increases by 1 the `notificationsCount` attribute in the [`notificationCounters` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#notificationCounters) for `date` = `TODAY`. If no entry where `date` = `TODAY` exists, creates new entry where `date` = `TODAY`, `notificationsCount` = 1.
-
-Input:
-* `thresholdsOK` (boolean)
 
 ## `downloadCovidDataTotal`
 
@@ -106,7 +93,7 @@ Input:
 
 ## `calculateCovidDataIncrease`
 
-Following each [`downloadCovidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/custom-endpoints#downloadCovidDataTotal), creates a new entry in the collection [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) where:
+Following each [`downloadCovidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/firebase-functions#downloadCovidDataTotal), creates a new entry in the collection [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) where:
 * value of `testsIncrease` = value of `testsTotal` for `date` = `TODAY` minus value of `testsTotal` for `date` = `TODAY-1` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal)
 * Similarly
 * `confirmedCasesIncrease` = value of `confirmedCasesTotal` today - `confirmedCasesTotal` yesterday
