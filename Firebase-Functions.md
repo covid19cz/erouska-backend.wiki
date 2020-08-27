@@ -41,9 +41,10 @@ Input
 Returns data from collections [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) and [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) for the given input `date` (if date is missing, `TODAY` is used)
 
 Input:
-* `date` (DATE)
+* `date` (DATE, optional)
 
 Output:
+* `date` (DATE)
 * `testsTotal` (Int)
 * `testsIncrease` (Int)
 * `confirmedCasesTotal` (Int)
