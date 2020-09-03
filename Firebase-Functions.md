@@ -3,7 +3,7 @@
 All endpoints have JSON API.  
 As is requested/done implicitly by the Firebase SDK, body of the request is expected to be wrapped in `data` field, e.g. `{"data": { "ehrid": "..."}}`. There exists a way how to send _unwrapped_ request (mainly for testing purposes): just add `X-Erouska-Wrapped: false` header to the request.
 
-# App Functions
+All functions (except `registerEhrid`) are **authenticated** using ID token - see [docs](https://firebase.google.com/docs/auth/admin/create-custom-tokens#sign_in_using_custom_tokens_on_clients) for where to get it. The _custom token_ is returned in the response of `registerEhrid`. The ID token has to be included in all functions called by the client as `idToken` parameter (in the request JSON) even if not specified explicitly below. The eHRID is encoded in the ID token and there's no need to provide it again explicitly.
 
 ## `registerEhrid`
 
@@ -18,14 +18,14 @@ Input:
 * `pushRegistrationToken` (string; push token from Firebase Cloud Messaging)
 
 Output:
-* `ehrid` (string; created eHRID)
+* `customToken` (string; created custom token to be exchanged for ID token on client)
 
 ## `registerNotification`
 
 In the [`registrations` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#registrations), changes the value of `lastNotificationStatus` attribute to `sent` and the value of `lastNotificationUpdatedAt` attribute to `CURRENT_TIMESTAMP` for a given `eHRID`.
 
 Input:
-* `eHRID` (string; eHRID)
+* `idToken` (string; ID token of the client)
 
 ## `changePushToken`
 
@@ -33,7 +33,7 @@ Changes push token for `eHRID`.
 
 Input
 
-* `eHRID` (string; eHRID)
+* `idToken` (string; ID token of the client)
 * `pushRegistrationToken` (string)
 
 ## `getCovidData`
@@ -41,6 +41,7 @@ Input
 Returns data from collections [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) and [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) for the given input `date` (if date is missing, `TODAY` is used)
 
 Input:
+* `idToken` (string; ID token of the client)
 * `date` (DATE, optional)
 
 Output:
@@ -59,6 +60,8 @@ Output:
 * `currentlyHospitalizedIncrease` (Int)
 
 # Server Functions
+
+Note: these functions are not subject to authentication using ID token.
 
 ## `registerNotificationAftermath`
 Following each [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/firebase-functions#registerNotification):
@@ -119,7 +122,7 @@ Input:
 Checks if eHRID exists.
 
 Input:
-* `ehrid` (string; eHRID)
+* `idToken` (string; ID token of the client)
 
 Output:
 * `active` (boolean)
