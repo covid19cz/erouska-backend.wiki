@@ -77,7 +77,9 @@ Input:
 
 ## `downloadCovidDataTotal`
 
-Each day at 3 a.m. CET downloads the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json) and creates new entry in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) where:
+Each day at 3 a.m. CET downloads the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json) and creates the following entries:
+
+- in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) where:
 * value of `testsTotal` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) = value of `provedene_testy_celkem` in the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json)
 * `confirmedCasesTotal` = value of `potvrzene_pripady_celkem`
 * `activeCasesTotal` = value of `aktivni_pripady`
@@ -86,34 +88,22 @@ Each day at 3 a.m. CET downloads the covid data [`file`](https://onemocneni-aktu
 * `currentlyHospitalizedTotal` = value of `aktualne_hospitalizovani`
 * `date` = value of `datum`
 
+- in the collection [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) where:
+* value of `testsIncrease` in the collection [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) = value of `provedene_testy_vcerejsi_den` in the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json)
+* `confirmedCasesIncrease` = value of `potvrzene_pripady_vcerejsi_den`
+* `date` = value of `datum`
+
+
 Input:
 * `testsTotal` (Int)
+* `testsIncrease` (Int)
 * `confirmedCasesTotal` (Int)
+* `confirmedCasesIncrease` (Int)
 * `activeCasesTotal` (Int)
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
 * `date` (DATE)
-
-## `calculateCovidDataIncrease`
-
-Following each [`downloadCovidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/firebase-functions#downloadCovidDataTotal), creates a new entry in the collection [`covidDataIncrease`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataIncrease) where:
-* value of `testsIncrease` = value of `testsTotal` for `date` = `TODAY` minus value of `testsTotal` for `date` = `TODAY-1` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal)
-* Similarly
-* `confirmedCasesIncrease` = value of `confirmedCasesTotal` today - `confirmedCasesTotal` yesterday
-* `activeCasesIncrease` = value of `activeCasesTotal` today - `activeCasesTotal` yesterday
-* `curedIncrease` = value of `curedTotal` today - `curedTotal` yesterday
-* `deceasedIncrease` = value of `deceasedTotal` today - `deceasedTotal` yesterday
-* `currentlyHospitalizedIncrease` = value of `currentlyHospitalizedTotal` today - `currentlyHospitalizedTotal` yesterday
-* `date` = `TODAY`
-
-Input:
-* `testsTotal` (Int)
-* `confirmedCasesTotal` (Int)
-* `activeCasesTotal` (Int)
-* `curedTotal` (Int)
-* `deceasedTotal` (Int)
-* `currentlyHospitalizedTotal` (Int)
 
 # Other Functions
 
