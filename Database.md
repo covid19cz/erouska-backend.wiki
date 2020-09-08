@@ -57,7 +57,3 @@ Key: `date` (DATE)
 Attributes:
 * `testsIncrease` (Int)
 * `confirmedCasesIncrease` (Int)
-* `activeCasesIncrease` (Int)
-* `curedIncrease` (Int)
-* `deceasedIncrease` (Int)
-* `currentlyHospitalizedIncrease` (Int)
