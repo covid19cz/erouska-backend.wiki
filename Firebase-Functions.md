@@ -68,7 +68,9 @@ Following each [`registerNotification`](https://github.com/covid19cz/erouska-bac
 
 1. Increases by 1 the `attemptCount` attribute in the [`dailyNotificationAttemptsEhrid` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#dailyNotificationAttemptsEhrid) for `date` = `TODAY` and `eHRID` = eHRID which requested the `registerNotification` function. If no entry where `eHRID` = `ehrid` and `date` = `TODAY` exists, creates one.
 1. Checks whether attempts count = 1
-1. Checks result of previous step - if true, increases by 1 the `notificationsCount` attribute in the [`notificationCounters` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#notificationCounters) for `date` = `TODAY`. If no entry where `date` = `TODAY` exists, creates new entry where `date` = `TODAY`, `notificationsCount` = 1.
+1. Checks result of previous step - if true, 
+- increases by 1 the `notificationsCount` attribute in the [`notificationCounters` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#notificationCounters) for `date` = `TODAY`. If no entry where `date` = `TODAY` exists, creates new entry where `date` = `TODAY`, `notificationsCount` = 1.
+- increases by 1 the `total` attribute in the [`notificationCounters` collection](https://github.com/covid19cz/erouska-backend/wiki/Database#notificationCounters)
 
 Is triggered by PubSub event, published by [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/firebase-functions#registerNotification).
 
