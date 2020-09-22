@@ -29,6 +29,7 @@ Key: `date` (DATE)
 
 Attributes:
 * `notificationCount` (Int)
+* `total` (Int)
 
 ## `dailyNotificationAttemptsEhrid`
 
