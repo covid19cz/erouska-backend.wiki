@@ -45,16 +45,10 @@ Key: `date` (DATE)
 
 Attributes:
 * `testsTotal` (Int)
+* `TestsIncrease` (Int)
 * `confirmedCasesTotal` (Int)
+* `confirmedCasesIncrease` (Int)
 * `activeCasesTotal` (Int)
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
-
-## `covidDataIncrease`
-
-Key: `date` (DATE)
-
-Attributes:
-* `testsIncrease` (Int)
-* `confirmedCasesIncrease` (Int)
