@@ -109,12 +109,19 @@ Input:
 
 # EFGS integration
 
+A set of cryptographic certs must be provided to the EFGS in advance and saved (together with related private keys) in the Google Secrets Manager to be able to handle the cryptographic magic.
+
 ## `PublishKeys`
 
-This function is a proxy for the publish endpoint of the Key server. It understands few additional EFGS-related fields in the request. It's transparent from device PoV, however, it doesn't two things on the background:
+This function is a proxy for the Publish endpoint of the Key server. It understands a few additional EFGS-related fields in the request. It's transparent from device PoV, however, in reality, it:
 1. Forwards the request to the Key server and its response back to the calling device
 1. Saves uploaded keys (in case of the successful response of the Key server) into own DB
+
 Keys saved by this function are later collected and uploaded to EFGS by `EfgsUploadBatch` (see below).
+
+This function:
+* doesn't need access to certificates
+* does need access to DB for saving the keys
 
 Input:
 * fields that are normally contained in the publish request, specified by [official docs](https://github.com/google/exposure-notifications-server/blob/main/pkg/api/v1/exposure_types.go#L105)
@@ -122,24 +129,59 @@ Input:
 * `reportType` (enum, one of `Unknown`, `ConfirmedTest`, `ConfirmedClinicalDiagnosis`, `SelfReport`, `Recursive`,`Revoked`)
 * `consentToFederation` (bool)
 
-All added fields are optional to provide backward compatibility.
+All added fields are optional to provide backward compatibility. The server will use the following defaults:
+* `visitedCountries`  = empty
+* `reportType` = `ConfirmedTest`
+* `consentToFederation` = false
+
 See [source code](https://github.com/covid19cz/erouska-backend/blob/main/pkg/api/v1/publish-api-types.go#L21).
 
 Output:
 
-The standard response of the Key server Publish endpoint, specified by [official docs](https://github.com/google/exposure-notifications-server/blob/main/pkg/api/v1/exposure_types.go#L131)
+The standard response of the Key server Publish endpoint, specified by [official docs](https://github.com/google/exposure-notifications-server/blob/main/pkg/api/v1/exposure_types.go#L131). Failure of DB save (for the EFGS integration purpose) will not fail the whole request and the device will receive an unmodified response of the Key server in every case.
 
 ## `EfgsUploadBatch`
 
+This function is triggered by a scheduler. It collects uploaded keys, makes a batch from them, and sends the batch to the EFGS.
+
 TBD
+
+This function:
+* does need access to certificates to be able to sign the batch and to be able to make a secure connection with the EFGS
+* does need access to DB for loading the keys
+
+This function has no input nor output.
 
 ## `EfgsDownloadBatch`
 
-TBD
+This function is triggered by a message in `efgs-download-batch` PubSub topic. The message MUST contain a date and a batch tag to be downloaded from the EFGS. Once the keys are downloaded, they are ???
+
+This function:
+* does need access to certificates to be able to make a secure connection with the EFGS
+* ???
+
+Input:
+* `date` (DATE, e.g. `04-03-2020`)
+* `batchTag` (string)
+
+No output.
 
 ## `EfgsCallback`
 
-TBD
+This function is called by the [EFGS callback](https://github.com/eu-federation-gateway-service/efgs-federation-gateway/blob/master/docs/software-design-federation-gateway-service.md#4-callback). It has to verify the caller by checking the provided client certificate (using CALLBACK certificate).
+
+This function is called with `GET` request, providing the input in the URL query (see [docs, section 5.6](https://ec.europa.eu/health/sites/health/files/ehealth/docs/mobileapps_interoperabilitydetailedelements_en.pdf)).
+
+This function:
+* does need access to certificates to be able to verify the authenticity of the incoming call
+* doesn't need access to DB
+* does need access to PubSub to be able to notify the `EfgsDownloadBatch` function (using `efgs-download-batch` topic)
+
+Input:
+* `date` (DATE, e.g. `04-03-2020`)
+* `batchTag` (string)
+
+No output. HTTP codes != 200 should cause the call to be retried by EFGS.
 
 # Other Functions
 
