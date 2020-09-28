@@ -13,6 +13,7 @@ As expected, besides shared/common part of the backend (provided in repos linked
 * [Terminology](#terminology)
 * [Database specification](database)
 * [Firebase functions](Firebase-Functions)
+* [EFGS integration](EFGS-integration)
 
 ## Terminology
 
