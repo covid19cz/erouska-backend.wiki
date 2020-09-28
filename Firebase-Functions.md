@@ -107,21 +107,29 @@ Input:
 * `currentlyHospitalizedTotal` (Int)
 * `date` (DATE)
 
-# Other Functions
-
-## `isEhridActive`
-
-Checks if eHRID exists.
-
-Input:
-* `idToken` (string; ID token of the client)
-
-Output:
-* `active` (boolean)
-
 # EFGS integration
 
 ## `PublishKeys`
+
+This function is a proxy for the publish endpoint of the Key server. It understands few additional EFGS-related fields in the request. It's transparent from device PoV, however, it doesn't two things on the background:
+1. Forwards the request to the Key server and its response back to the calling device
+1. Saves uploaded keys (in case of the successful response of the Key server) into own DB
+Keys saved by this function are later collected and uploaded to EFGS by `EfgsUploadBatch` (see below).
+
+Input:
+* fields that are normally contained in the publish request, specified by [official docs](https://github.com/google/exposure-notifications-server/blob/main/pkg/api/v1/exposure_types.go#L105)
+* `visitedCountries` (string[])
+* `reportType` (enum, one of `Unknown`, `ConfirmedTest`, `ConfirmedClinicalDiagnosis`, `SelfReport`, `Recursive`,`Revoked`)
+* `consentToFederation` (bool)
+
+All added fields are optional to provide backward compatibility.
+See [source code](https://github.com/covid19cz/erouska-backend/blob/main/pkg/api/v1/publish-api-types.go#L21).
+
+Output:
+
+The standard response of the Key server Publish endpoint, specified by [official docs](https://github.com/google/exposure-notifications-server/blob/main/pkg/api/v1/exposure_types.go#L131)
+
+## `EfgsUploadBatch`
 
 TBD
 
@@ -133,6 +141,14 @@ TBD
 
 TBD
 
-## `EfgsUploadBatch`
+# Other Functions
 
-TBD
+## `isEhridActive`
+
+Checks if eHRID exists.
+
+Input:
+* `idToken` (string; ID token of the client)
+
+Output:
+* `active` (boolean)
