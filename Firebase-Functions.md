@@ -118,3 +118,21 @@ Input:
 
 Output:
 * `active` (boolean)
+
+# EFGS integration
+
+## `PublishKeys`
+
+TBD
+
+## `EfgsDownloadBatch`
+
+TBD
+
+## `EfgsCallback`
+
+TBD
+
+## `EfgsUploadBatch`
+
+TBD
