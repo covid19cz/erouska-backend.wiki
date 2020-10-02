@@ -75,7 +75,9 @@ Input:
 
 ## `downloadCovidDataTotal`
 
-Each day at 3 a.m. CET downloads the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json) and creates the following entries:
+Every hour, downloads the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json). Checks, whether an entry exists in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) where `date` = value of `datum` in the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json). 
+
+If not, creates the following entries:
 
 in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) where:
 * value of `testsTotal` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) = value of `provedene_testy_celkem` in the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json)
@@ -87,6 +89,8 @@ in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backen
 * `deceasedTotal` = value of `umrti`
 * `currentlyHospitalizedTotal` = value of `aktualne_hospitalizovani`
 * `date` = value of `datum`
+
+If yes, overwrites the existing entries for `date` = value of `datum` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) with the downloaded entries.
 
 Input:
 * `testsTotal` (Int)
