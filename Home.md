@@ -25,5 +25,6 @@ As expected, besides shared/common part of the backend (provided in repos linked
 * `Diagnosis key` = The Temporary Exposure Key provided by the server that has been confirmed to have a positive diagnosis of COVID-19.
 * `Verification Server` = Server responsible for registering devices and handling related functions and queries. This server is also responsible for issuing tokens and certificates for the purposes of upload of diagnosis keys and for matching diagnostic data to the diagnosis keys.
 * `Key Server` = This server is responsible for validating, accepting, storing and deleting diagnosis keys from the infected users and for generating files of the keys to be downloaded by the eRouška applications.
+* `HAID` - Health Authority ID = ID for publishing to Key server on behalf of specific authority, typically a country.
 
 See also [official A/G protocol glossary](https://developers.google.com/android/exposure-notifications/exposure-notifications-api#glossary).
