@@ -15,21 +15,12 @@ Attributes:
 * `lastNotificationUpdatedAt` (timestamp)
 * `pushRegistrationToken` (push token from Firebase Cloud Messaging)
 
-## `verificationCodes`
-
-Key: `verificationCode` (string; VC)
-
-Attributes:
-* `vsmetadata` (object; VS-metadata (diagnostic info): per https://developers.google.com/android/exposure-notifications/verification-system
-* `issuedAt` (timestamp)
-
 ## `notificationCounters`
 
-Key: `date` (DATE)
+Key: `date` (YYYYMMDD DATE) and `total`
 
 Attributes:
 * `notificationCount` (Int)
-* `total` (Int)
 
 ## `dailyNotificationAttemptsEhrid`
 
@@ -41,7 +32,7 @@ Attributes:
 
 ## `covidDataTotal`
 
-Key: `date` (DATE)
+Key: `date` (YYYYMMDD DATE)
 
 Attributes:
 * `testsTotal` (Int)
@@ -52,3 +43,26 @@ Attributes:
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
+
+## `metrics`
+
+Key: `date` (YYYYMMDD DATE - date of today!)
+
+Attributes:
+* `Modified` (long)
+* `Date` (string, YYYYMMDD DATE - date of today!)
+* `ActivationsYesterday` (int)
+* `ActivationsTotal` (int)
+* `KeyPublishersYesterday` (int)
+* `KeyPublishersTotal` (int)
+* `NotificationsYesterday` (int)
+* `NotificationsTotal` (int)
+
+# Realtime DB
+
+## `userCounters`
+
+Key: `date` (DATE) and `total`
+
+Attributes:
+* `usersCount` (Int)
