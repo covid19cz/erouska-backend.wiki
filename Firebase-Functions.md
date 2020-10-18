@@ -59,6 +59,17 @@ Output:
 
 Note: these functions are not subject to authentication using ID token.
 
+## `registerEhridAftermath`
+
+Following each [`registerEhrid`](https://github.com/covid19cz/erouska-backend/wiki/firebase-functions#registerEhrid), increases counters of activations in Realtime DB, path `userCounters`:
+1. Value for today, key format `YYYYMMDD` by 1
+1. Total value, key `total` by 1
+
+Is triggered by PubSub event, published by [`registerEhrid`](https://github.com/covid19cz/erouska-backend/wiki/firebase-functions#registerEhrid).
+
+Input:
+* `ehrid` (string; eHRID)
+
 ## `registerNotificationAftermath`
 Following each [`registerNotification`](https://github.com/covid19cz/erouska-backend/wiki/firebase-functions#registerNotification):
 
@@ -113,7 +124,7 @@ This function is a proxy for the Publish endpoint of the Key server. It understa
 1. Forwards the request to the Key server and its response back to the calling device
 1. Saves uploaded keys (in case of the successful response of the Key server) into own DB
 
-Keys saved by this function are later collected and uploaded to EFGS by `EfgsUploadBatch` (see below).
+Keys saved by this function are later collected and uploaded to EFGS by `efgs.UploadBatch` (see below).
 
 This function:
 * doesn't need access to certificates
@@ -136,11 +147,9 @@ Output:
 
 The standard response of the Key server Publish endpoint, specified by [official docs](https://github.com/google/exposure-notifications-server/blob/main/pkg/api/v1/exposure_types.go#L131). Failure of DB save (for the EFGS integration purpose) will not fail the whole request and the device will receive an unmodified response of the Key server in every case.
 
-## `EfgsUploadBatch`
+## `efgs.UploadBatch`
 
-This function is triggered by a scheduler. It collects uploaded keys, makes a batch from them, and sends the batch to the EFGS.
-
-TBD
+This function is triggered by a scheduler. It collects uploaded keys, makes a batch from them, and sends the batch to the EFGS. Uploaded keys are deleted afterward.
 
 This function:
 * does need access to certificates to be able to sign the batch and to be able to make a secure connection with the EFGS
@@ -148,13 +157,21 @@ This function:
 
 This function has no input nor output.
 
-## `EfgsDownloadBatch`
+## `efgs.DownloadAndSaveYesterdayBatch`
 
-This function is triggered by a message in `efgs-download-batch` PubSub topic. The message MUST contain a date and a batch tag to be downloaded from the EFGS. Once the keys are downloaded, they are ???
+This function is triggered by a scheduler. It downloads data from EFGS with yesterday's date. Downloaded keys are sorted by their origin country and published to Key server.
 
 This function:
 * does need access to certificates to be able to make a secure connection with the EFGS
-* ???
+* does not need access to DB
+* does need access to admin and device key for Verification server and to country<-> [HAID](https://github.com/covid19cz/erouska-backend/wiki#terminology) mappings
+
+No input or output.
+
+## `efgs.DownloadAndSaveBatch`
+
+This is a variant of `efgs.DownloadAndSaveYesterdayBatch`.  
+It is triggered by a message in `efgs-download-batch` PubSub topic. The message MUST contain a date and optionally a batch tag to be downloaded from the EFGS. 
 
 Input:
 * `date` (DATE, e.g. `04-03-2020`)
@@ -162,7 +179,10 @@ Input:
 
 No output.
 
+
 ## `EfgsCallback`
+
+**NOT YET IMPLEMENTED** - not fully implemented at EFGS thus makes no sense to implement it for us.
 
 This function is called by the [EFGS callback](https://github.com/eu-federation-gateway-service/efgs-federation-gateway/blob/master/docs/software-design-federation-gateway-service.md#4-callback). It has to verify the caller by checking the provided client certificate (using CALLBACK certificate).
 
@@ -178,6 +198,19 @@ Input:
 * `batchTag` (string)
 
 No output. HTTP codes != 200 should cause the call to be retried by EFGS.
+
+## EFGS internal functions
+
+Only a brief description of some helper functions used by EFGS functions listed above.
+
+### `efgs.PublishKeysToKeyServer`
+
+Publishes key to the Key server under a given [HAID](https://github.com/covid19cz/erouska-backend/wiki#terminology).
+
+### `efgs.utils.CalculateExposureKeysHMAC`
+
+Calculates HMAC of given keys as a part of signing procedure during publishing to the Key server.
+
 
 # Other Functions
 
