@@ -43,7 +43,7 @@ Attributes:
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
-* `TestsIncreaseDate`
+* `testsIncreaseDate`
 * `confirmedCasesIncreaseDate` (DATE)
 
 ## `metrics`
