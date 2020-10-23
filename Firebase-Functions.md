@@ -109,6 +109,8 @@ in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backen
 * `curedTotal` = value of `vyleceni`
 * `deceasedTotal` = value of `umrti`
 * `currentlyHospitalizedTotal` = value of `aktualne_hospitalizovani`
+* `testsIncreaseDate` = `provedene_testy_vcerejsi_den_datum`
+* `confirmedCasesIncreaseDate` = `potvrzene_pripady_vcerejsi_den_datum`
 * `date` = value of `datum`
 
 If yes, overwrites the existing entries for `date` = value of `datum` in the [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) collection with the downloaded entries.
@@ -122,6 +124,8 @@ Input:
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
+* `testsIncreaseDate`(DATE)
+* `confirmedCasesIncreaseDate` (DATE)
 * `date` (DATE)
 
 ## `metricsapi.PrepareNewVersion`
