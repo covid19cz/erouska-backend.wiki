@@ -54,6 +54,8 @@ Output:
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
+* `testsIncreaseDate` (DATE)
+* `confirmedCasesIncreaseDate` (DATE)
 
 ## `metricsapi.DownloadMetrics`
 
