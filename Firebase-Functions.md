@@ -152,6 +152,7 @@ This function is a proxy for the Publish endpoint of the Key server. It understa
 1. Saves uploaded keys (in case of the successful response of the Key server) into own DB
 
 Keys saved by this function are later collected and uploaded to EFGS by `efgs.UploadBatch` (see below).
+Per [official doc](https://gist.github.com/jendakol/bb1b542a74aabe2953d9ab3ebf061d5c), keys saved by this function have the `visitedCountries` field filled based on the `traveler` value (i.e. full-country list for `traveler` = true and empty country list for `traveler` = false).
 
 This function:
 * doesn't need access to certificates
@@ -162,11 +163,13 @@ Input:
 * `visitedCountries` (string[])
 * `reportType` (enum, one of `Unknown`, `ConfirmedTest`, `ConfirmedClinicalDiagnosis`, `SelfReport`, `Recursive`,`Revoked`)
 * `consentToFederation` (bool)
+* `traveler` (bool)
 
 All added fields are optional to provide backward compatibility. The server will use the following defaults:
 * `visitedCountries`  = empty
 * `reportType` = `ConfirmedTest`
 * `consentToFederation` = false
+* `traveler` = false
 
 See [source code](https://github.com/covid19cz/erouska-backend/blob/main/pkg/api/v1/publish-api-types.go#L21).
 
