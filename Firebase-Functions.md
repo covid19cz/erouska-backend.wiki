@@ -46,8 +46,10 @@ Input:
 
 Output:
 * `date` (DATE)
-* `testsTotal` (Int)
-* `testsIncrease` (Int)
+* `pcrTestsTotal` (Int)
+* `pcrTestsIncrease` (Int)
+* `antigenTestsTotal` (Int)
+* `antigenTestsIncrease` (Int)
 * `confirmedCasesTotal` (Int)
 * `confirmedCasesIncrease` (Int)
 * `activeCasesTotal` (Int)
