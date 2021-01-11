@@ -35,8 +35,10 @@ Attributes:
 Key: `date` (YYYYMMDD DATE)
 
 Attributes:
-* `testsTotal` (Int)
-* `TestsIncrease` (Int)
+* `pcrTestsTotal` (Int)
+* `pcrTestsIncrease` (Int)
+* `antigenTestsTotal` (Int)
+* `antigenTestsIncrease` (Int)
 * `confirmedCasesTotal` (Int)
 * `confirmedCasesIncrease` (Int)
 * `activeCasesTotal` (Int)
