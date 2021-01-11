@@ -46,6 +46,8 @@ Input:
 
 Output:
 * `date` (DATE)
+* `testsTotal` (Int)
+* `testsIncrease` (Int)
 * `pcrTestsTotal` (Int)
 * `pcrTestsIncrease` (Int)
 * `antigenTestsTotal` (Int)
@@ -105,7 +107,9 @@ Every 5 minutes, downloads the covid data [`file`](https://onemocneni-aktualne.m
 If not, creates the following entries:
 
 in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) where:
-* value of `pcrTestsTotal` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) = value of `provedene_testy_celkem` in the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json)
+* value of `testsTotal` in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) = value of `provedene_testy_celkem` in the covid data [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/zakladni-prehled.json)
+* `testsIncrease` = value of `provedene_testy_vcerejsi_den`
+* `pcrTestsTotal` = value of `provedene_testy_celkem`
 * `pcrTestsIncrease` = value of `provedene_testy_vcerejsi_den`
 * `antigenTestsTotal` = `provedene_antigenni_testy_celkem`
 * `antigenTestsIncrease` = `provedene_antigenni_testy_vcerejsi_den`
@@ -124,6 +128,10 @@ If yes, overwrites the existing entries for `date` = value of `datum` in the [`c
 Input:
 * `testsTotal` (Int)
 * `testsIncrease` (Int)
+* `pcrTestsTotal` (Int)
+* `pcrTestsIncrease` (Int)
+* `antigenTestsTotal` (Int)
+* `antigenTestsIncrease` (Int)
 * `confirmedCasesTotal` (Int)
 * `confirmedCasesIncrease` (Int)
 * `activeCasesTotal` (Int)
