@@ -59,6 +59,8 @@ Output:
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
 * `testsIncreaseDate` (DATE)
+* `pcrTestsIncreaseDate` (DATE)
+* `antigenTestsIncreaseDate` (DATE)
 * `confirmedCasesIncreaseDate` (DATE)
 
 ## `metricsapi.DownloadMetrics`
@@ -120,6 +122,8 @@ in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backen
 * `deceasedTotal` = value of `umrti`
 * `currentlyHospitalizedTotal` = value of `aktualne_hospitalizovani`
 * `testsIncreaseDate` = `provedene_testy_vcerejsi_den_datum`
+* `pcrTestsIncreaseDate` = `provedene_testy_vcerejsi_den_datum`
+* `antigenTestsIncreaseDate` = `provedene_antigenni_testy_vcerejsi_den_datum`
 * `confirmedCasesIncreaseDate` = `potvrzene_pripady_vcerejsi_den_datum`
 * `date` = value of `datum`
 
@@ -139,6 +143,8 @@ Input:
 * `deceasedTotal` (Int)
 * `currentlyHospitalizedTotal` (Int)
 * `testsIncreaseDate`(DATE)
+* `pcrTestsIncreaseDate` (DATE)
+* `antigenTestsIncreaseDate` (DATE)
 * `confirmedCasesIncreaseDate` (DATE)
 * `date` (DATE)
 
