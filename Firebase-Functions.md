@@ -197,7 +197,7 @@ The standard response of the Key server Publish endpoint, specified by [official
 
 ## `efgs.UploadBatch`
 
-This function is triggered by a scheduler. It collects uploaded keys, makes a batch from them, and sends the batch to the EFGS. Uploaded keys are deleted afterward.
+This function is triggered by a scheduler. It collects uploaded keys, changes the value of each key's `reportType` parameter to `confirmedTest`, makes a batch from the keys, and sends the batch to the EFGS. Uploaded keys are deleted afterward.
 
 This function:
 * does need access to certificates to be able to sign the batch and to be able to make a secure connection with the EFGS
@@ -207,7 +207,7 @@ This function has no input nor output.
 
 ## `efgs.DownloadAndSaveYesterdayBatch`
 
-This function is triggered by a scheduler. It downloads data from EFGS with yesterday's date. Downloaded keys are sorted by their origin country and published to Key server.
+This function is triggered by a scheduler. It downloads data from EFGS with yesterday's date. The value of each downloaded key's `reportType` parameter is changed to `confirmedTest`. The downloaded keys are then sorted by their origin country and published to Key server.
 
 This function:
 * does need access to certificates to be able to make a secure connection with the EFGS
