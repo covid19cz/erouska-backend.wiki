@@ -41,6 +41,8 @@ Attributes:
 * `antigenTestsIncrease` (Int)
 * `confirmedCasesTotal` (Int)
 * `confirmedCasesIncrease` (Int)
+* `vaccinationsTotal` (Int)
+* `vaccinationsIncrease` (Int)
 * `activeCasesTotal` (Int)
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
@@ -48,6 +50,7 @@ Attributes:
 * `pcrTestsIncreaseDate` (DATE)
 * `antigenTestsIncreaseDate` (DATE)
 * `confirmedCasesIncreaseDate` (DATE)
+* `vaccinationsIncreaseDate` (DATE)
 
 ## `metrics`
 
