@@ -54,6 +54,8 @@ Output:
 * `antigenTestsIncrease` (Int)
 * `confirmedCasesTotal` (Int)
 * `confirmedCasesIncrease` (Int)
+* `vaccinationsTotal` (Int)
+* `vaccinationsIncrease` (Int)
 * `activeCasesTotal` (Int)
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
@@ -62,6 +64,7 @@ Output:
 * `pcrTestsIncreaseDate` (DATE)
 * `antigenTestsIncreaseDate` (DATE)
 * `confirmedCasesIncreaseDate` (DATE)
+* `vaccinationsIncreaseDate` (DATE)
 
 ## `metricsapi.DownloadMetrics`
 
@@ -117,14 +120,17 @@ in the collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backen
 * `antigenTestsIncrease` = `provedene_antigenni_testy_vcerejsi_den`
 * `confirmedCasesTotal` = value of `potvrzene_pripady_celkem`
 * `confirmedCasesIncrease` = value of `potvrzene_pripady_vcerejsi_den`
+* `vaccinationsTotal` = value of `vykazana_ockovani_celkem`
+* `vaccinationsIncrease` = value of `vykazana_ockovani_vcerejsi_den`
 * `activeCasesTotal` = value of `aktivni_pripady`
 * `curedTotal` = value of `vyleceni`
 * `deceasedTotal` = value of `umrti`
 * `currentlyHospitalizedTotal` = value of `aktualne_hospitalizovani`
-* `testsIncreaseDate` = `provedene_testy_vcerejsi_den_datum`
-* `pcrTestsIncreaseDate` = `provedene_testy_vcerejsi_den_datum`
-* `antigenTestsIncreaseDate` = `provedene_antigenni_testy_vcerejsi_den_datum`
-* `confirmedCasesIncreaseDate` = `potvrzene_pripady_vcerejsi_den_datum`
+* `testsIncreaseDate` = value of `provedene_testy_vcerejsi_den_datum`
+* `pcrTestsIncreaseDate` = value of `provedene_testy_vcerejsi_den_datum`
+* `antigenTestsIncreaseDate` = value of `provedene_antigenni_testy_vcerejsi_den_datum`
+* `confirmedCasesIncreaseDate` = value of `potvrzene_pripady_vcerejsi_den_datum`
+* `vaccinationsIncreaseDate` = value of `vykazana_ockovani_vcerejsi_den_datum`
 * `date` = value of `datum`
 
 If yes, overwrites the existing entries for `date` = value of `datum` in the [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) collection with the downloaded entries.
@@ -138,6 +144,8 @@ Input:
 * `antigenTestsIncrease` (Int)
 * `confirmedCasesTotal` (Int)
 * `confirmedCasesIncrease` (Int)
+* `vaccinationsTotal` (Int)
+* `vaccinationsIncrease` (Int)
 * `activeCasesTotal` (Int)
 * `curedTotal` (Int)
 * `deceasedTotal` (Int)
@@ -146,6 +154,7 @@ Input:
 * `pcrTestsIncreaseDate` (DATE)
 * `antigenTestsIncreaseDate` (DATE)
 * `confirmedCasesIncreaseDate` (DATE)
+* `vaccinationsIncreaseDate` (DATE)
 * `date` (DATE)
 
 ## `metricsapi.PrepareNewVersion`
