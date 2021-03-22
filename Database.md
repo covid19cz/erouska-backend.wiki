@@ -66,6 +66,18 @@ Attributes:
 * `NotificationsYesterday` (int)
 * `NotificationsTotal` (int)
 
+## `vaccinations`
+
+Key: `date` (YYYYMMDD DATE)
+
+Attributes
+* `Modified` (long)
+* `Date` (string, YYYYMMDD DATE)
+* `DailyFirstDose` (int)
+* `DailySecondDose` (int)
+* `TotalFirstDose` (int)
+* `TotalSecondDose` (int)
+
 # Realtime DB
 
 ## `userCounters`
