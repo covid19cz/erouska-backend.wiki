@@ -157,6 +157,24 @@ Input:
 * `vaccinationsIncreaseDate` (DATE)
 * `date` (DATE)
 
+## `downloadAndCountVaccinations`
+
+Every 5 minutes, 
+
+1. downloads the vaccinations [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/ockovani.json). 
+1. sums up all the values of "prvnich_davek" in the vaccinations [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/ockovani.json) and saves the resulting sum as `TotalFirstDose` (int) in the collection [`vaccinations`](https://github.com/covid19cz/erouska-backend/wiki/Database#vaccinations).
+1. sums up all the values of "druhych_davek" in the vaccinations [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/ockovani.json) and saves the resulting sum as `TotalSecondDose` (int) in the collection [`vaccinations`](https://github.com/covid19cz/erouska-backend/wiki/Database#vaccinations).
+1. sums up all the values of "prvnich_davek" of the highest value of "datum" in the vaccinations [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/ockovani.json) and saves the resulting sum as `DailyFirstDose` (int) in the collection [`vaccinations`](https://github.com/covid19cz/erouska-backend/wiki/Database#vaccinations).
+1. sums up all the values of "druhych_davek" of the highest value of "datum" in the vaccinations [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/ockovani.json) and saves the resulting sum as `DailyFirstDose` (int) in the collection [`vaccinations`](https://github.com/covid19cz/erouska-backend/wiki/Database#vaccinations).
+1. saves the highest value of "datum" in the vaccinations [`file`](https://onemocneni-aktualne.mzcr.cz/api/v2/covid-19/ockovani.json) as `Date` (string, YYYYMMDD DATE) in the collection [`vaccinations`](https://github.com/covid19cz/erouska-backend/wiki/Database#vaccinations).
+
+Input:
+* `TotalFirstDose` (Int)
+* `TotalSecondDose` (Int)
+* `DailyFirstDose` (Int)
+* `DailySecondDose` (Int)
+* `Date` (string, YYYYMMDD DATE)
+
 ## `metricsapi.PrepareNewVersion`
 
 This function generates a record to [`metrics`](https://github.com/covid19cz/erouska-backend/wiki/Database#metrics) collection. The data are always generated for yesterday, yet saved with today's date.
