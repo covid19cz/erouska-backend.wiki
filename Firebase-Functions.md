@@ -38,13 +38,14 @@ Input
 
 ## `getCovidData`
 
-Returns data from collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) for the given input `date` (if date is missing, `TODAY` is used)
+Returns data from collections [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal) and [`vaccinations`](https://github.com/covid19cz/erouska-backend/wiki/database#vaccinations) for the given input `date` (if date is missing, `TODAY` is used)
 
 Input:
 * `idToken` (string; ID token of the client)
 * `date` (DATE, optional)
 
 Output:
+from collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal)
 * `date` (DATE)
 * `testsTotal` (Int)
 * `testsIncrease` (Int)
@@ -65,6 +66,13 @@ Output:
 * `antigenTestsIncreaseDate` (DATE)
 * `confirmedCasesIncreaseDate` (DATE)
 * `vaccinationsIncreaseDate` (DATE)
+
+from collection [`vaccinations`](https://github.com/covid19cz/erouska-backend/wiki/database#vaccinations)
+* `date` (DATE)
+* `DailyFirstDose` (Int)
+* `DailySecondDose` (Int)
+* `TotalFirstDose` (Int)
+* `TotalSecondDose` (Int)
 
 ## `metricsapi.DownloadMetrics`
 
