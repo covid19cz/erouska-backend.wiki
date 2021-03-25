@@ -45,7 +45,7 @@ Input:
 * `date` (DATE, optional)
 
 Output:
-from collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal)
+from collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/wiki/Database#covidDataTotal):
 * `date` (DATE)
 * `testsTotal` (Int)
 * `testsIncrease` (Int)
@@ -67,7 +67,7 @@ from collection [`covidDataTotal`](https://github.com/covid19cz/erouska-backend/
 * `confirmedCasesIncreaseDate` (DATE)
 * `vaccinationsIncreaseDate` (DATE)
 
-from collection [`vaccinations`](https://github.com/covid19cz/erouska-backend/wiki/database#vaccinations)
+from collection [`vaccinations`](https://github.com/covid19cz/erouska-backend/wiki/database#vaccinations):
 * `date` (DATE)
 * `DailyFirstDose` (Int)
 * `DailySecondDose` (Int)
