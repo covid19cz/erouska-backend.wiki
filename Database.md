@@ -35,48 +35,67 @@ Attributes:
 Key: `date` (YYYYMMDD DATE)
 
 Attributes:
-* `pcrTestsTotal` (Int)
-* `pcrTestsIncrease` (Int)
-* `antigenTestsTotal` (Int)
-* `antigenTestsIncrease` (Int)
-* `confirmedCasesTotal` (Int)
-* `confirmedCasesIncrease` (Int)
-* `vaccinationsTotal` (Int)
-* `vaccinationsIncrease` (Int)
-* `activeCasesTotal` (Int)
-* `curedTotal` (Int)
-* `deceasedTotal` (Int)
-* `currentlyHospitalizedTotal` (Int)
-* `pcrTestsIncreaseDate` (DATE)
-* `antigenTestsIncreaseDate` (DATE)
-* `confirmedCasesIncreaseDate` (DATE)
-* `vaccinationsIncreaseDate` (DATE)
+* `Date` (DATE)
+* `ActiveCasesTotal` (Int)
+* `CuredTotal` (Int)
+* `DeceasedTotal` (Int)
+* `CurrentlyHospitalizedTotal` (Int)
+* `TestsTotal` (Int)
+* `TestsIncrease` (Int)
+* `TestsIncreaseDate` (DATE)
+* `ConfirmedCasesTotal` (Int)
+* `ConfirmedCasesIncrease` (Int)
+* `ConfirmedCasesIncreaseDate` (DATE)
+* `AntigenTestsTotal` (Int)
+* `AntigenTestsIncrease` (Int)
+* `AntigenTestsIncreaseDate` (DATE)
+* `PCRTestsTotal` (Int)
+* `PCRTestsIncrease` (Int)
+* `PCRTestsIncreaseDate` (DATE)
+* `VaccinationsTotal` (Int)
+* `VaccinationsIncrease` (Int)
+* `VaccinationsIncreaseDate` (DATE)
+* `VaccinationsDailyDosesDate` (DATE)
+* `VaccinationsDailyFirstDose` (Int)
+* `VaccinationsDailySecondDose` (Int)
+* `VaccinationsTotalFirstDose` (Int)
+* `VaccinationsTotalSecondDose` (Int)
 
 ## `metrics`
 
 Key: `date` (YYYYMMDD DATE - date of today!)
 
 Attributes:
-* `Modified` (long)
-* `Date` (string, YYYYMMDD DATE - date of today!)
-* `ActivationsYesterday` (int)
-* `ActivationsTotal` (int)
-* `KeyPublishersYesterday` (int)
-* `KeyPublishersTotal` (int)
-* `NotificationsYesterday` (int)
-* `NotificationsTotal` (int)
+* `Modified` (Long)
+* `Date` (DATE)
+* `ActivationsYesterday` (Int)
+* `ActivationsTotal` (Int)
+* `KeyPublishersYesterday` (Int)
+* `KeyPublishersTotal` (Int)
+* `NotificationsYesterday` (Int)
+* `NotificationsTotal` (Int)
+* `EfgsKeysUploadedTotal` (Int)
+* `EfgsKeysUploadedYesterday` (Int)
+* `EfgsKeysDownloadedTotal` (Int)
+* `EfgsKeysDownloadedYesterday` (Int)
+* `EfgsPublishersTotal` (Int)
+* `EfgsPublishersYesterday` (Int)
+* `EfgsImportedCzTotal` (Int)
+* `EfgsImportedCzYesterday` (Int)
 
 ## `vaccinations`
 
 Key: `date` (YYYYMMDD DATE)
 
 Attributes
-* `Modified` (long)
-* `Date` (string, YYYYMMDD DATE)
-* `DailyFirstDose` (int)
-* `DailySecondDose` (int)
-* `TotalFirstDose` (int)
-* `TotalSecondDose` (int)
+* `Date` (DATE)
+* `Vaccine` (Int)
+* `RegionCode` (Int)
+* `Region` (Int)
+* `AgeGroup` (Int)
+* `FirstDose` (Int)
+* `SecondDose` (Int)
+* `TotalDoses` (Int)
 
 # Realtime DB
 
@@ -86,3 +105,21 @@ Key: `date` (DATE) and `total`
 
 Attributes:
 * `usersCount` (Int)
+
+## `efgsCounters`
+
+Key: `date` (DATE) and `total`
+
+Attributes:
+* `keysUploaded` (Int)
+* `keysDownloaded` (Int)
+* `keysImportedCZ` (Int)
+* `publishers` (Int)
+
+## `publisherCounters`
+
+Key: `date` (DATE) and `total`
+
+Attributes:
+* `publishersCount` (Int)
+* `keysCount` (Int)
